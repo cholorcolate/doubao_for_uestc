@@ -36,6 +36,24 @@ CATEGORIES = {
     },
 }
 
+# 板块归类：问答区的板块下拉按组展示（前端渲染成 optgroup）
+# 未登记的板块归入「其他板块」；爬虫没取到名称的「板块_xxx」由调用方过滤掉
+BOARD_GROUPS = [
+    ("校园话题", ["成电锐评", "校园热点", "情感专区", "水手之家", "毕业感言", "新生专区"]),
+    ("学习科研", ["保研考研", "学术交流", "考试专区", "自然科学", "IC电设"]),
+    ("求职就业", ["就业创业", "公考选调", "程序员之家"]),
+    ("生活服务", ["吃喝玩乐", "交通出行", "拼车同行", "同城同乡", "失物招领", "部门直通车"]),
+    ("交易市场", ["二手专区", "房屋租赁", "店铺专区", "电子数码"]),
+]
+_BOARD_TO_GROUP = {name: group for group, names in BOARD_GROUPS for name in names}
+BOARD_GROUP_ORDER = [group for group, _ in BOARD_GROUPS] + ["其他板块"]
+
+
+def boardGroup(name):
+    """板块所属分组，未登记的归入「其他板块」"""
+    return _BOARD_TO_GROUP.get(name, "其他板块")
+
+
 SNIPPET_CHARS = 150  # 列表摘要最大字数
 CACHE_TTL = 300      # 列表缓存秒数；知识库增量更新需重启服务，故 5 分钟足够安全
 CACHE_MAX_ITEMS = 256  # 缓存键上限，超出时整体清空，避免无限增长

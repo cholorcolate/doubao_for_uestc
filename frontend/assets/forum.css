@@ -1,5 +1,5 @@
 
-:root{--forum-blue:#083b90;--forum-link:#0646c4;--forum-line:#8ba9df;--forum-soft:#e8f0ff;--forum-text:#101820}
+:root{--forum-blue:var(--primary-deep);--forum-link:var(--primary);--forum-line:var(--line);--forum-soft:var(--bg-soft);--forum-text:var(--text)}
 *{box-sizing:border-box}
 html{background:#fff}
 body{background:#fff;color:var(--forum-text);font-family:"Noto Serif SC","Songti SC","SimSun",serif}
@@ -43,7 +43,12 @@ body:not([data-view="chat"]) .site-hero{display:none}
 .quick-row .quick{display:block;flex:none;width:100%;min-height:61px;padding:12px 32px;text-align:left;white-space:normal;border:0;border-bottom:1px solid var(--forum-line);border-radius:0;background:#fff;color:var(--forum-link);font-size:20px;font-weight:700;text-decoration:underline;text-underline-offset:3px;transition:background .15s}
 .quick-row .quick:hover{background:#f2f7ff;color:#002f9f}
 .filter-row{display:flex;gap:18px;padding:18px 30px;border-top:0;border-bottom:1px solid var(--forum-line);background:#fff}
-.filter-row select{flex:0 1 245px;min-width:0;min-height:44px;padding:7px 15px;border:1px solid #9daabd;border-radius:3px;background:#fff;color:#17202d;font-size:17px;outline:none}
+.filter-row select{flex:0 1 245px;min-width:0;min-height:44px;padding:7px 15px;border:1px solid #9daabd;border-radius:3px;background:#fff;color:#17202d;font-size:17px;outline:none;color-scheme:light}
+.filter-row select option{background:#fff;color:#17202d}
+.filter-row select optgroup{background:#fff;color:var(--forum-blue);font-weight:700}
+.sub-bar select{background:#fff;color:#17202d;border:1px solid #9daabd;border-radius:3px;color-scheme:light}
+.sub-bar select option{background:#fff;color:#17202d}
+.sub-bar select optgroup{background:#fff;color:var(--forum-blue);font-weight:700}
 .input-row{padding:23px 28px 27px;background:#fff}
 .input-box{display:flex;align-items:stretch;gap:18px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
 .input-box:focus-within{border:0;box-shadow:none}

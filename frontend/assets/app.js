@@ -35,6 +35,155 @@
       .replace(/"/g, "&quot;");
   }
 
+  /* ===== 通用状态页 =====
+     加载 / 空 / 无结果 / 错误 / 离线共用同一套结构：图标 + 标题 + 说明 + 操作。
+     文案一律走 esc()；action 由调用方生成，只放本项目自己的按钮。 */
+  function typingDots(){
+    var s = "";
+    for (var i = 0; i < 8; i++) s += '<i style="--i:' + i + '"></i>';
+    return s;
+  }
+  var STATE_ICONS = {
+    error: '<svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="12"/><path d="M29 29l10 10"/><path d="M20 15v6M20 25h.01"/></svg>',
+    noresult: '<svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="12"/><path d="M29 29l10 10"/><path d="M15 20h10"/></svg>',
+    empty: '<svg viewBox="0 0 48 48"><path d="M9 18h30l-3 21H12z"/><path d="M17 18v-6h14v6"/><path d="M19 28h10"/></svg>',
+    offline: '<svg viewBox="0 0 48 48"><path d="M8 8l32 32"/><path d="M13 21a16 16 0 0 1 22 0"/><path d="M18 26a9 9 0 0 1 9-2"/><path d="M24 39h.01"/></svg>',
+    loading: '<span class="typing" aria-hidden="true">' + typingDots() + '</span>'
+  };
+  function stateView(kind, title, desc, action, compact){
+    return '<div class="state-view state-' + kind + (compact ? " compact" : "") + '" role="status">' +
+      '<div class="state-art">' + (STATE_ICONS[kind] || STATE_ICONS.empty) + '</div>' +
+      '<div class="state-title">' + esc(title) + '</div>' +
+      (desc ? '<div class="state-desc">' + esc(desc) + '</div>' : '') +
+      (action ? '<div class="state-actions">' + action + '</div>' : '') +
+      '</div>';
+  }
+  function loadingView(title){ return stateView("loading", title || "加载中", "", ""); }
+  function stateBtn(label, attrs, extraCls){
+    return '<button type="button" class="state-btn ' + (extraCls || "") + '" ' +
+      (attrs || "") + '>' + esc(label) + '</button>';
+  }
+
+  /* ===== Markdown 渲染 =====
+     模型返回的是 Markdown，直接塞进气泡会露出 ** 和 ##。
+     安全策略：整段先 esc() 转义，再按行解析，最终插入的标签全部由本函数生成，
+     所以模型输出里的原始 HTML/脚本不会被浏览器执行。这个顺序不能调换。 */
+  function mdInline(s){
+    s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
+      '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    return s;
+  }
+
+  function mdToHtml(text){
+    var lines = esc(text).split(/\r?\n/);
+    var out = [];
+    var list = null;   // 当前打开的列表："ul" / "ol" / null
+    var para = [];
+    var i = 0;
+
+    function closeList(){ if (list){ out.push("</" + list + ">"); list = null; } }
+    function flushPara(){
+      if (para.length){ out.push("<p>" + mdInline(para.join("<br>")) + "</p>"); para = []; }
+    }
+    function cells(line){
+      return line.replace(/^\s*\|/, "").replace(/\|\s*$/, "").split("|")
+        .map(function(c){ return c.trim(); });
+    }
+
+    while (i < lines.length){
+      var line = lines[i].replace(/\s+$/, "");
+      var m;
+
+      // 表格：本行含 |，且下一行是 |---|---| 形式的分隔行
+      if (line.indexOf("|") >= 0 && /^\s*\|?[\s:|-]*-[\s:|-]*\|?\s*$/.test(lines[i + 1] || "")){
+        flushPara(); closeList();
+        var head = cells(line), body = [];
+        i += 2;
+        while (i < lines.length && lines[i].indexOf("|") >= 0){
+          body.push(cells(lines[i])); i++;
+        }
+        var tbl = "<table><thead><tr>" + head.map(function(c){
+          return "<th>" + mdInline(c) + "</th>";
+        }).join("") + "</tr></thead><tbody>";
+        body.forEach(function(r){
+          tbl += "<tr>" + r.map(function(c){
+            return "<td>" + mdInline(c) + "</td>";
+          }).join("") + "</tr>";
+        });
+        out.push(tbl + "</tbody></table>");
+        continue;
+      }
+
+      if (!line.trim()){ flushPara(); closeList(); i++; continue; }
+
+      // 标题：映射到 h3 起，避免回答里冒出巨型标题
+      if ((m = /^(#{1,6})\s+(.*)$/.exec(line))){
+        flushPara(); closeList();
+        var lv = Math.min(m[1].length + 2, 6);
+        out.push("<h" + lv + ">" + mdInline(m[2]) + "</h" + lv + ">");
+        i++; continue;
+      }
+
+      if (/^\s*(\*\s*\*\s*\*|-{3,}|_{3,})\s*$/.test(line)){
+        flushPara(); closeList(); out.push("<hr>"); i++; continue;
+      }
+
+      // esc() 之后 > 已变成 &gt;
+      if ((m = /^&gt;\s?(.*)$/.exec(line))){
+        flushPara(); closeList();
+        out.push("<blockquote>" + mdInline(m[1]) + "</blockquote>");
+        i++; continue;
+      }
+
+      if ((m = /^\s*[-*+]\s+(.*)$/.exec(line))){
+        flushPara();
+        if (list !== "ul"){ closeList(); out.push("<ul>"); list = "ul"; }
+        out.push("<li>" + mdInline(m[1]) + "</li>");
+        i++; continue;
+      }
+
+      if ((m = /^\s*\d+[.)]\s+(.*)$/.exec(line))){
+        flushPara();
+        if (list !== "ol"){ closeList(); out.push("<ol>"); list = "ol"; }
+        out.push("<li>" + mdInline(m[1]) + "</li>");
+        i++; continue;
+      }
+
+      closeList();
+      para.push(line);
+      i++;
+    }
+
+    flushPara(); closeList();
+    return out.join("");
+  }
+
+  /* 板块下拉：按后端返回的 group 渲染成 optgroup，避免 20+ 个板块平铺成一根长条。
+     顺序由后端给（组按预设顺序、组内按帖子数降序），这里只负责分组装箱。 */
+  function fillBoardOptions(sel, boards, exclude){
+    var groups = [], map = {};
+    (boards || []).forEach(function(b){
+      if (exclude && exclude.indexOf(b.name) >= 0) return;
+      var g = b.group || "其他板块";
+      if (!map[g]){ map[g] = []; groups.push(g); }
+      map[g].push(b);
+    });
+    groups.forEach(function(g){
+      var og = document.createElement("optgroup");
+      og.label = g;
+      map[g].forEach(function(b){
+        var opt = document.createElement("option");
+        opt.value = b.name;
+        opt.textContent = b.name + "（" + b.count + "）";
+        og.appendChild(opt);
+      });
+      sel.appendChild(og);
+    });
+  }
+
   /* ===== 收藏 / 订阅（localStorage，无需登录） ===== */
   var FAV_KEY = "zd_favorites";
   var SUB_KEY = "zd_subscriptions";
@@ -150,18 +299,19 @@
         feedState.category = cats[0].id;
         loadFeed();
       } else {
-        $("feedList").innerHTML = '<div class="empty">暂无分类</div>';
+        $("feedList").innerHTML = stateView("empty", "暂无分类", "后端没有返回可用的信息流分类");
       }
     }).catch(function(){
       feedLoaded = false;
-      $("feedList").innerHTML = '<div class="empty">分类加载失败，请检查后端连接。<button class="empty-action" data-retry="categories">重新加载</button></div>';
+      $("feedList").innerHTML = stateView("offline", "分类加载失败", "请确认后端已启动，然后重试",
+        stateBtn("重新加载", 'data-retry="categories"', "empty-action"));
     });
   }
 
   function loadFeed(){
     var request = ++feedRequest;
     document.querySelector(".pager").hidden = true;
-    $("feedList").innerHTML = '<div class="empty">加载中…</div>';
+    $("feedList").innerHTML = loadingView("正在加载内容");
     fetch(apiUrl("/api/feed?category=" + encodeURIComponent(feedState.category) +
       "&page=" + feedState.page + "&size=" + feedState.size
     )).then(function(r){
@@ -172,7 +322,7 @@
       feedState.total = res.total || 0;
       var items = res.items || [];
       if (!items.length){
-        $("feedList").innerHTML = '<div class="empty">暂无内容，换个分类看看</div>';
+        $("feedList").innerHTML = stateView("empty", "暂无内容", "换个分类，或者翻到上一页看看");
       } else {
         $("feedList").innerHTML = items.map(feedItemHtml).join("");
       }
@@ -184,7 +334,8 @@
       document.querySelector(".pager").hidden = feedState.total === 0;
     }).catch(function(){
       if (request !== feedRequest) return;
-      $("feedList").innerHTML = '<div class="empty">内容加载失败。<button class="empty-action" data-retry="feed">重新加载</button></div>';
+      $("feedList").innerHTML = stateView("error", "内容加载失败", "网络或后端暂时不可用",
+        stateBtn("重新加载", 'data-retry="feed"', "empty-action"));
     });
   }
 
@@ -216,14 +367,14 @@
   /* ===== 校园工具 ===== */
   function loadTools(){
     toolsLoaded = true;
-    $("toolGrid").innerHTML = '<div class="empty">加载中…</div>';
+    $("toolGrid").innerHTML = loadingView("正在加载工具");
     fetch(apiUrl("/api/tools")).then(function(r){
       if (!r.ok) throw new Error("bad status");
       return r.json();
     }).then(function(res){
       var tools = res.tools || [];
       if (!tools.length){
-        $("toolGrid").innerHTML = '<div class="empty">暂无工具</div>';
+        $("toolGrid").innerHTML = stateView("empty", "暂无工具", "后端没有返回可用工具");
         return;
       }
       $("toolGrid").innerHTML = tools.map(function(t){
@@ -233,7 +384,8 @@
       }).join("");
     }).catch(function(){
       toolsLoaded = false;
-      $("toolGrid").innerHTML = '<div class="empty">工具加载失败，请检查后端连接。<button class="empty-action" data-retry="tools">重新加载</button></div>';
+      $("toolGrid").innerHTML = stateView("offline", "工具加载失败", "请确认后端已启动，然后重试",
+        stateBtn("重新加载", 'data-retry="tools"', "empty-action"));
     });
   }
 
@@ -246,13 +398,14 @@
     });
     card.classList.add("active");
     var id = card.dataset.tool;
-    $("toolResult").innerHTML = '<div class="empty">检索中…</div>';
+    $("toolResult").innerHTML = loadingView("正在检索资料");
     fetch(apiUrl("/api/tools/" + encodeURIComponent(id))).then(function(r){
       if (!r.ok) throw new Error("bad status");
       return r.json();
     }).then(function(res){
       if (res.error){
-        $("toolResult").innerHTML = '<div class="empty">' + esc(res.error) + "</div>";
+        $("toolResult").innerHTML = stateView("error", "检索失败", res.error,
+          stateBtn("重新检索", 'data-retry-tool="' + esc(id) + '"'));
         return;
       }
       var items = res.items || [];
@@ -262,13 +415,14 @@
         '">去问答深挖 →</button></div>';
       if (!items.length){
         $("toolResult").innerHTML = head +
-          '<div class="empty">知识库未找到相关资料，可点右侧按钮去问答页提问</div>';
+          stateView("noresult", "没有找到相关资料", "换个关键词，或点上方按钮去问答页直接提问");
         return;
       }
       $("toolResult").innerHTML = head +
         '<div class="feed-list">' + items.map(feedItemHtml).join("") + "</div>";
     }).catch(function(){
-      $("toolResult").innerHTML = '<div class="empty">检索失败。<button class="empty-action" data-retry-tool="' + esc(id) + '">重新检索</button></div>';
+      $("toolResult").innerHTML = stateView("offline", "检索失败", "无法连接后端或请求超时",
+        stateBtn("重新检索", 'data-retry-tool="' + esc(id) + '"'));
     });
   });
 
@@ -296,7 +450,7 @@
     var list = loadFavs();
     if (!list.length){
       $("mineFav").innerHTML =
-        '<div class="empty">还没有收藏，点击条目右侧 ☆ 收藏</div>';
+        stateView("empty", "还没有收藏", "点击信息流条目右侧的 ☆ 收藏");
       return;
     }
     $("mineFav").innerHTML = '<div class="feed-list">' +
@@ -328,18 +482,12 @@
     }).then(function(res){
       var sel = $("subSel");
       if (!sel) return;
-      (res.boards || []).forEach(function(b){
-        if (subs.indexOf(b.name) >= 0) return;
-        var opt = document.createElement("option");
-        opt.value = b.name;
-        opt.textContent = b.name + "（" + b.count + "）";
-        sel.appendChild(opt);
-      });
+      fillBoardOptions(sel, res.boards, subs);
     }).catch(function(){});
 
     // 订阅板块最新内容
     if (!subs.length) return;
-    $("subUpdates").innerHTML = '<div class="empty">加载订阅更新…</div>';
+    $("subUpdates").innerHTML = loadingView("正在加载订阅更新");
     Promise.all(subs.map(function(board){
       return fetch(apiUrl("/api/feed?board=" + encodeURIComponent(board) + "&size=5"))
         .then(function(r){ if (!r.ok) throw new Error("bad status"); return r.json(); })
@@ -352,8 +500,10 @@
           return '<div class="sub-group"><h3>' + esc(g.board) + "</h3>" +
             (g.items.length
               ? '<div class="feed-list">' + g.items.map(feedItemHtml).join("") + "</div>"
-              : '<div class="empty" style="padding:10px 0">' +
-                (g.failed ? "加载失败，请检查后端连接" : "暂无新内容") + "</div>") +
+              : stateView(g.failed ? "offline" : "empty",
+                  g.failed ? "加载失败" : "暂无新内容",
+                  g.failed ? "请检查后端连接后重试" : "这个板块暂时没有新帖子",
+                  "", true)) +
             "</div>";
         }).join("");
     });
@@ -406,12 +556,7 @@
     if (!r.ok) throw new Error("bad status");
     return r.json();
   }).then(function(res){
-    (res.boards || []).forEach(function(b){
-      var opt = document.createElement("option");
-      opt.value = b.name;
-      opt.textContent = b.name + "（" + b.count + "）";
-      boardSel.appendChild(opt);
-    });
+    fillBoardOptions(boardSel, res.boards);
   }).catch(function(){});
 
   function scrollBottom(){ area.scrollTop = area.scrollHeight; }
@@ -432,7 +577,7 @@
     wrap.className = "msg bot";
     wrap.setAttribute("aria-label", "正在查找答案");
     wrap.innerHTML = '<span class="msg-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c2.8 1.4 5 1.8 7 1.8v8.2c0 4.4-3.4 8-7 10-3.6-2-7-5.6-7-10V4.8c2 0 4.2-.4 7-1.8z"/><path d="M12 6v13M9.5 10h5"/></svg></span>' +
-      '<div class="bubble"><span class="typing"><i></i><i></i><i></i></span></div>';
+      '<div class="bubble"><span class="typing" aria-hidden="true">' + typingDots() + '</span></div>';
     area.appendChild(wrap);
     scrollBottom();
     return wrap;
@@ -480,12 +625,12 @@
       return r.json();
     }).then(function(res){
       removeTyping(pending);
-      addMsg("bot", esc(res.answer || "服务没有返回回答，请重试。") +
+      addMsg("bot", '<div class="md">' + mdToHtml(res.answer || "服务没有返回回答，请重试。") + "</div>" +
         (res.sources && res.sources.length ? sourcesBlock(res.sources) : (res.source ? srcLine(res.source) : "")));
     }).catch(function(){
       removeTyping(pending);
-      addMsg("bot", "暂时无法连接问答服务。请检查「我的 → 后端连接」，然后重试。" +
-        '<button class="retry-chat" data-question="' + esc(text) + '">重试此问题</button>');
+      addMsg("bot", stateView("offline", "问答暂时不可用", "请检查「我的 → 后端连接」，或稍后重试",
+        stateBtn("重试此问题", 'data-question="' + esc(text) + '"', "retry-chat"), true));
     });
   }
 

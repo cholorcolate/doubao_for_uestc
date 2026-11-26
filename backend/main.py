@@ -17,7 +17,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from feed import CATEGORIES as FEED_CATEGORIES, queryFeed, warmFeed
+from feed import (
+    BOARD_GROUP_ORDER,
+    CATEGORIES as FEED_CATEGORIES,
+    boardGroup,
+    queryFeed,
+    warmFeed,
+)
 from rag import API_KEY, FTS_DB_PATH, RagEngine
 from tools import listTools, searchTool
 
@@ -82,7 +88,11 @@ BOARDS_CACHE_TTL = 300  # 板块分布变化很慢，缓存 5 分钟
 
 
 def _queryBoards():
-    """板块列表（供前端筛选下拉框），来自 FTS 索引"""
+    """板块列表（供前端筛选下拉框），来自 FTS 索引
+
+    带上 group 字段供前端按组渲染 optgroup；爬虫没解析出名称的「板块_xxx」
+    是隐藏版块，对用户没有辨识度，直接过滤。
+    """
     if not FTS_DB_PATH.exists():
         return {"boards": []}
     conn = sqlite3.connect(str(FTS_DB_PATH), timeout=5)
@@ -93,7 +103,17 @@ def _queryBoards():
         ).fetchall()
     finally:
         conn.close()
-    return {"boards": [{"name": b, "count": c} for b, c in rows if b]}
+
+    items = []
+    for name, cnt in rows:
+        if not name or name.startswith("板块_"):
+            continue
+        items.append({"name": name, "count": cnt, "group": boardGroup(name)})
+
+    # 组间按预设顺序，组内按帖子数降序
+    order = {g: i for i, g in enumerate(BOARD_GROUP_ORDER)}
+    items.sort(key=lambda x: (order.get(x["group"], 99), -x["count"]))
+    return {"boards": items}
 
 
 @app.get("/api/boards")
