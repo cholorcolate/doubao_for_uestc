@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1620px; overflow: hidden; }
+  body { font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; background: #eaf2ff; }
+  .poster { position: relative; width: 1080px; height: 1620px; overflow: hidden; background: #eaf2ff; }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .wash { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.55) 30%, rgba(255,255,255,0) 52%, rgba(255,255,255,.55) 78%, rgba(234,242,255,.9) 100%); }
+
+  .top { position: absolute; top: 64px; left: 72px; right: 72px; display: flex; align-items: baseline; justify-content: space-between; }
+  .brand { font-family: "Noto Serif SC", "SimSun", serif; font-size: 54px; font-weight: 900; color: #083b90; letter-spacing: 4px; }
+  .group { font-size: 22px; color: #4e6386; letter-spacing: 2px; }
+
+  .hero { position: absolute; top: 250px; left: 72px; right: 72px; }
+  .kicker { display: inline-block; font-size: 22px; letter-spacing: 6px; color: #0646c4; border: 1px solid #8ba9df; background: rgba(255,255,255,.72); padding: 8px 18px; margin-bottom: 30px; }
+  h1 { font-family: "Noto Serif SC", "SimHei", sans-serif; font-size: 126px; line-height: 1.12; font-weight: 900; color: #083b90; letter-spacing: 4px; }
+  h1 em { font-style: normal; color: #ce950f; }
+  .lead { display: inline-block; margin-top: 34px; padding: 14px 20px; font-size: 30px; line-height: 1.75; color: #2b3f5c; letter-spacing: 1px; background: rgba(255,255,255,.82); border-left: 8px solid #ce950f; }
+  .lead b { color: #0646c4; font-weight: 700; }
+
+  .features { position: absolute; left: 72px; right: 72px; bottom: 250px; display: flex; flex-direction: column; gap: 16px; }
+  .item { display: flex; align-items: center; gap: 22px; padding: 18px 24px; background: rgba(255,255,255,.86); border: 1px solid #8ba9df; border-left: 8px solid #0646c4; }
+  .item .no { font-family: "Times New Roman", serif; font-size: 28px; color: #ce950f; font-weight: 700; width: 44px; }
+  .item .txt { flex: 1; }
+  .item b { display: block; font-size: 30px; color: #083b90; letter-spacing: 2px; margin-bottom: 4px; }
+  .item small { font-size: 21px; color: #4e6386; letter-spacing: 1px; }
+
+  .footer { position: absolute; left: 0; right: 0; bottom: 0; height: 156px; background: #083b90; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  .footer .name { font-family: "Times New Roman", serif; font-size: 30px; letter-spacing: 3px; }
+  .footer .meta { font-size: 18px; letter-spacing: 2px; color: #cfe0ff; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <img class="bg" src="A_clean_vertical_poster_backgr_2026-12-10T06-56-55.png" alt="">
+  <div class="wash"></div>
+
+  <div class="top">
+    <div class="brand">成电智答</div>
+    <div class="group">第五组 · 成电问答局</div>
+  </div>
+
+  <div class="hero">
+    <div class="kicker">校园信息问答</div>
+    <h1>懂成电的<br><em>智能体</em></h1>
+    <div class="lead">选课 · 保研 · 校历 · 班车<br>问一句就有答案，<b>还能点回原文核对</b></div>
+  </div>
+
+  <div class="features">
+    <div class="item"><div class="no">01</div><div class="txt"><b>智能问答</b><small>保研、选课、考试、办事流程，直接问</small></div></div>
+    <div class="item"><div class="no">02</div><div class="txt"><b>信息聚合</b><small>通知、讲座、竞赛、招聘，按板块浏览</small></div></div>
+    <div class="item"><div class="no">03</div><div class="txt"><b>来源可查</b><small>每条回答附论坛原文，自己核对</small></div></div>
+  </div>
+
+  <div class="footer">
+    <div class="name">doubao for UESTC</div>
+    <div class="meta">视觉设计与实践 · AI产品原型创业工作坊 · 第四阶段</div>
+  </div>
+</div>
+</body>
+</html>

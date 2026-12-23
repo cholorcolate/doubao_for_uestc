@@ -1,0 +1,38 @@
+{
+  "tid": "2509123",
+  "title": "早",
+  "posts": [
+    {
+      "post_id": "42034973",
+      "author": "starlight-today",
+      "time": "发表于6 小时前",
+      "content": "好冷",
+      "floor": ""
+    },
+    {
+      "post_id": "42034975",
+      "author": "CC贝",
+      "time": "发表于6 小时前",
+      "content": "早早早",
+      "floor": ""
+    },
+    {
+      "post_id": "42034976",
+      "author": "想睡觉zzz",
+      "time": "发表于6 小时前",
+      "content": "早今天戴了围巾",
+      "floor": ""
+    },
+    {
+      "post_id": "42035113",
+      "author": "Keven徐",
+      "time": "发表于4 小时前",
+      "content": "早早",
+      "floor": ""
+    }
+  ],
+  "total_posts": 4,
+  "complete": true,
+  "pages_fetched": 1,
+  "crawled_at": "2026-12-10T15:34:55"
+}

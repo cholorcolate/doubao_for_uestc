@@ -25,7 +25,6 @@ from feed import (
     warmFeed,
 )
 from rag import API_KEY, FTS_DB_PATH, RagEngine
-from tools import listTools, searchTool
 
 # 项目根目录下的前端目录（与启动时的工作目录无关）
 WEB_DIR = Path(__file__).resolve().parent.parent / "frontend"
@@ -142,18 +141,6 @@ async def feedList(category: str | None = None, board: str | None = None,
                    page: int = 1, size: int = 20):
     """信息聚合分页列表（通知公告/讲座/竞赛/招聘，可按板块过滤）"""
     return await asyncio.to_thread(queryFeed, category, board, page, size)
-
-
-@app.get("/api/tools")
-async def toolsList():
-    """校园工具列表"""
-    return {"tools": listTools()}
-
-
-@app.get("/api/tools/{toolId}")
-async def toolSearch(toolId: str, q: str | None = None, topK: int = 8):
-    """校园工具知识库检索（BM25，q 覆盖预置检索词）"""
-    return await asyncio.to_thread(searchTool, toolId, q, topK)
 
 
 _kbCount = None  # 知识库条目数；数据更新需重启服务，故进程内缓存即可

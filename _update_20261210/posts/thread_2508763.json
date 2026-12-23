@@ -1,0 +1,31 @@
+{
+  "tid": "2508763",
+  "title": "Asic 设计考试回忆",
+  "posts": [
+    {
+      "post_id": "42033179",
+      "author": "奥德塞",
+      "time": "发表于前天 14:33",
+      "content": "第一题是给了 RISCV32i 一些基础指令集，让写一个 alu 模块。（1）补充输入输出信号的位宽和作用解释（2 和 3）写这个 alu 模块的代码和 tb（4） c 代码：int a=0，i；for（i=5，i<=0,i--）a=i+a;转换成汇编语言（5）DFG，没学，痛失第二题给了一段锁存器代码input Doutput q,qnwire Dnnot n1(dn,d)always @* q=~(dn|qn)always @* qn=~(d|q)（1）画出这个代码对应的模块图（2）画波形（3）亚稳态解释，两种避免亚稳态的方法并画图解释，这个锁存器代码有没有亚稳态",
+      "floor": ""
+    },
+    {
+      "post_id": "42033187",
+      "author": "ZHKM",
+      "time": "发表于前天 14:37",
+      "content": "唉，真是考高分难，也不知道能不能及格。",
+      "floor": ""
+    },
+    {
+      "post_id": "42033223",
+      "author": "SteveLCapaldi",
+      "time": "发表于前天 15:05",
+      "content": "第一题并不是RV32I，是一个自定义指令集，这个帖子比较完整[信通研究生ASIC2026（YB老师）考试题回忆 - 水手之家 - 清水河畔](https://bbs.uestc.edu.cn/thread/2508739)",
+      "floor": ""
+    }
+  ],
+  "total_posts": 3,
+  "complete": true,
+  "pages_fetched": 1,
+  "crawled_at": "2026-12-10T15:50:17"
+}

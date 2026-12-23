@@ -455,7 +455,7 @@ class RagEngine:
         return candidates[:topK]
 
     def keywordSearch(self, question: str, topK: int = 8) -> list:
-        """纯 BM25 关键词检索 + 去重（校园工具页等轻量场景，
+        """纯 BM25 关键词检索 + 去重（轻量关键词场景，
         不走向量模型与 Rerank，毫秒级返回）"""
         hits = self._bm25Search(question, topK=topK * 3)
         return self._dedup(hits)[:topK]

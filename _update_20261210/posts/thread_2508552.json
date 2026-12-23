@@ -1,0 +1,66 @@
+{
+  "tid": "2508552",
+  "title": "【研究生】2026数学物理方程真题",
+  "posts": [
+    {
+      "post_id": "42032166",
+      "author": "辞月",
+      "time": "发表于3 天前",
+      "content": "热乎的有什么记错的大家更正下155438ngk5fg7fgi68fg0l.png(1.63 MB, 下载次数: 0)下载附件保存到相册3 天前上传",
+      "floor": ""
+    },
+    {
+      "post_id": "42032172",
+      "author": "mihiplaya",
+      "time": "发表于3 天前",
+      "content": "我记得格林函数那道是非齐次边界条件，温度那道是边界是x在0到a和y在0到b，求稳态，边界条件也是x和y的",
+      "floor": ""
+    },
+    {
+      "post_id": "42032175",
+      "author": "mihiplaya",
+      "time": "发表于3 天前",
+      "content": "还有第二题我记得应该是ut（L，t）＝sinωt来着",
+      "floor": ""
+    },
+    {
+      "post_id": "42032176",
+      "author": "辞月",
+      "time": "发表于3 天前",
+      "content": "mihiplaya 发表于 2026-12-7 16:07还有第二题我记得应该是ut（L，t）＝sinωt来着好像是的",
+      "floor": ""
+    },
+    {
+      "post_id": "42032177",
+      "author": "辞月",
+      "time": "发表于3 天前",
+      "content": "mihiplaya 发表于 2026-12-7 16:05我记得格林函数那道是非齐次边界条件，温度那道是边界是x在0到a和y在0到b，求稳态，边界条件也是x和y的...嗯嗯",
+      "floor": ""
+    },
+    {
+      "post_id": "42032187",
+      "author": "Mirac1e",
+      "time": "发表于3 天前",
+      "content": "第五题是求傅里叶逆变换",
+      "floor": ""
+    },
+    {
+      "post_id": "42032196",
+      "author": "UestcerPi",
+      "time": "发表于3 天前",
+      "content": "mihiplaya 发表于 2026-12-7 16:07还有第二题我记得应该是ut（L，t）＝sinωt来着第二题应该就是u（L，t）＝sinωt吧，因为我印象中化出来，自由项刚好为0，感觉蛮顺的",
+      "floor": ""
+    },
+    {
+      "post_id": "42032203",
+      "author": "Mirac1e",
+      "time": "发表于3 天前",
+      "content": "> UestcerPi 发表于 [2026-12-07 16:27](/goto/42032196)> 第二题应该就是u（L，t）＝sinωt吧，因为我印象中化出来，自由项刚好为0，感觉蛮顺的确实，我记得复习ppt上有道和这个一样的题目",
+      "floor": ""
+    }
+  ],
+  "total_posts": 8,
+  "complete": true,
+  "pages_fetched": 1,
+  "crawled_at": "2026-12-10T15:50:48"
+}

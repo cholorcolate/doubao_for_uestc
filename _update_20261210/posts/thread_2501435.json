@@ -1,0 +1,38 @@
+{
+  "tid": "2501435",
+  "title": "gpt前几天还可以，后来就用不了",
+  "posts": [
+    {
+      "post_id": "41997072",
+      "author": "KuliMca",
+      "time": "发表于 2026-11-4 11:55:43",
+      "content": "一直显示 selected model is at capacity，网上查了很多方法，解决不了，有畔友知道怎么搞嘛",
+      "floor": ""
+    },
+    {
+      "post_id": "41997082",
+      "author": "沙大大沙纸",
+      "time": "发表于 2026-11-4 12:01:09",
+      "content": "一般开个新对话就能解决",
+      "floor": ""
+    },
+    {
+      "post_id": "41997167",
+      "author": "宫城叶月",
+      "time": "发表于 2026-11-4 13:48:01",
+      "content": "换节点",
+      "floor": ""
+    },
+    {
+      "post_id": "41997333",
+      "author": "爱喝水晶葡萄",
+      "time": "发表于 2026-11-4 16:05:30",
+      "content": "我前几天也出现这个了，后面又可以用了，但是感觉变笨了，然后用一会又不行了",
+      "floor": ""
+    }
+  ],
+  "total_posts": 4,
+  "complete": true,
+  "pages_fetched": 1,
+  "crawled_at": "2026-12-10T15:52:54"
+}

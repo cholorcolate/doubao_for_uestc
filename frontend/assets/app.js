@@ -249,7 +249,6 @@
   var currentView = "chat";
   var mineTab = "fav";
   var feedLoaded = false;
-  var toolsLoaded = false;
 
   function switchView(name){
     currentView = name;
@@ -263,7 +262,6 @@
       v.classList.toggle("active", v.id === "view-" + name);
     });
     if (name === "feed" && !feedLoaded) loadFeedTabs();
-    if (name === "tools" && !toolsLoaded) loadTools();
     if (name === "mine") renderMine();
   }
   $("nav").addEventListener("click", function(e){
@@ -362,82 +360,6 @@
   });
   $("nextPage").addEventListener("click", function(){
     feedState.page++; loadFeed();
-  });
-
-  /* ===== 校园工具 ===== */
-  function loadTools(){
-    toolsLoaded = true;
-    $("toolGrid").innerHTML = loadingView("正在加载工具");
-    fetch(apiUrl("/api/tools")).then(function(r){
-      if (!r.ok) throw new Error("bad status");
-      return r.json();
-    }).then(function(res){
-      var tools = res.tools || [];
-      if (!tools.length){
-        $("toolGrid").innerHTML = stateView("empty", "暂无工具", "后端没有返回可用工具");
-        return;
-      }
-      $("toolGrid").innerHTML = tools.map(function(t){
-        return '<button class="tool-card" data-tool="' + esc(t.id) + '">' +
-          '<div class="t-name">' + esc(t.name) + "</div>" +
-          '<div class="t-desc">' + esc(t.desc) + "</div></button>";
-      }).join("");
-    }).catch(function(){
-      toolsLoaded = false;
-      $("toolGrid").innerHTML = stateView("offline", "工具加载失败", "请确认后端已启动，然后重试",
-        stateBtn("重新加载", 'data-retry="tools"', "empty-action"));
-    });
-  }
-
-  $("toolGrid").addEventListener("click", function(e){
-    if (e.target.closest('[data-retry="tools"]')) { loadTools(); return; }
-    var card = e.target.closest(".tool-card");
-    if (!card) return;
-    document.querySelectorAll(".tool-card").forEach(function(c){
-      c.classList.remove("active");
-    });
-    card.classList.add("active");
-    var id = card.dataset.tool;
-    $("toolResult").innerHTML = loadingView("正在检索资料");
-    fetch(apiUrl("/api/tools/" + encodeURIComponent(id))).then(function(r){
-      if (!r.ok) throw new Error("bad status");
-      return r.json();
-    }).then(function(res){
-      if (res.error){
-        $("toolResult").innerHTML = stateView("error", "检索失败", res.error,
-          stateBtn("重新检索", 'data-retry-tool="' + esc(id) + '"'));
-        return;
-      }
-      var items = res.items || [];
-      var head = '<div class="tr-head"><span class="tr-title">' +
-        esc(res.name) + " · 相关资料（" + items.length + "）</span>" +
-        '<button class="quick ask-btn" data-ask="' + esc(res.ask || "") +
-        '">去问答深挖 →</button></div>';
-      if (!items.length){
-        $("toolResult").innerHTML = head +
-          stateView("noresult", "没有找到相关资料", "换个关键词，或点上方按钮去问答页直接提问");
-        return;
-      }
-      $("toolResult").innerHTML = head +
-        '<div class="feed-list">' + items.map(feedItemHtml).join("") + "</div>";
-    }).catch(function(){
-      $("toolResult").innerHTML = stateView("offline", "检索失败", "无法连接后端或请求超时",
-        stateBtn("重新检索", 'data-retry-tool="' + esc(id) + '"'));
-    });
-  });
-
-  $("toolResult").addEventListener("click", function(e){
-    var retry = e.target.closest("[data-retry-tool]");
-    if (retry) {
-      document.querySelectorAll(".tool-card").forEach(function(c){
-        if (c.dataset.tool === retry.dataset.retryTool) c.click();
-      });
-      return;
-    }
-    var b = e.target.closest(".ask-btn");
-    if (!b || !b.dataset.ask) return;
-    switchView("chat");
-    send(b.dataset.ask);
   });
 
   /* ===== 我的（收藏 / 订阅） ===== */
@@ -653,7 +575,6 @@
     } catch(e){ return false; }
     API_BASE = next;
     feedLoaded = false;
-    toolsLoaded = false;
     try { localStorage.setItem("zd_api_base", API_BASE); } catch(e){}
     var inp = $("apiBaseInput");
     if (inp) inp.value = API_BASE;

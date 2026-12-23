@@ -1,0 +1,24 @@
+{
+  "tid": "2505213",
+  "title": "校园网频率",
+  "posts": [
+    {
+      "post_id": "42015544",
+      "author": "Mr.Hope",
+      "time": "发表于 2026-11-21 16:32:21",
+      "content": "成电校园网是2.4g还是5g啊",
+      "floor": ""
+    },
+    {
+      "post_id": "42015550",
+      "author": "skyxhr",
+      "time": "发表于 2026-11-21 16:38:19",
+      "content": "为了兼容性，应该是二合一",
+      "floor": ""
+    }
+  ],
+  "total_posts": 2,
+  "complete": true,
+  "pages_fetched": 1,
+  "crawled_at": "2026-12-10T15:53:26"
+}

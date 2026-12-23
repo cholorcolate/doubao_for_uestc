@@ -1,0 +1,24 @@
+{
+  "tid": "2508335",
+  "title": "开源agent项目",
+  "posts": [
+    {
+      "post_id": "42031033",
+      "author": "来世做个魔法师",
+      "time": "发表于4 天前",
+      "content": "lz是一个agent新手，想帮助跟lz一样想入门agent的同学。这是一个针对资料库高度迭代的知识问答Wiki-harness项目，这是初版，里面还有很多不足，但还算是一个真实的落地场景项目，对比通用agent也有自己的一些优势，方便大家在这个基础上修改。（数据库是我自己模拟的，非真实场景）刚开始学agent的同学完全可以当自己的入门项目，也希望大家点点star：https://github.com/fang-de-qing/sucha_harness",
+      "floor": ""
+    },
+    {
+      "post_id": "42031110",
+      "author": "🐎➕⑦",
+      "time": "发表于4 天前",
+      "content": "cy",
+      "floor": ""
+    }
+  ],
+  "total_posts": 2,
+  "complete": true,
+  "pages_fetched": 1,
+  "crawled_at": "2026-12-10T15:29:04"
+}

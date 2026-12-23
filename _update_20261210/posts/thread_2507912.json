@@ -1,0 +1,38 @@
+{
+  "tid": "2507912",
+  "title": "听说每个学生有自己的邮箱",
+  "posts": [
+    {
+      "post_id": "42028825",
+      "author": "token_proof",
+      "time": "发表于7 天前",
+      "content": "听说每个学生有自己的邮箱，我该怎么登录，账号密码是什么，有什么用吗",
+      "floor": ""
+    },
+    {
+      "post_id": "42028830",
+      "author": "集电第一傻蛋",
+      "time": "发表于7 天前",
+      "content": "http://mail.std.uestc.edu.cn/coremail/index.jsp?nodetect=true学生邮箱网站，具体有什么用去问豆包吧",
+      "floor": ""
+    },
+    {
+      "post_id": "42028831",
+      "author": "heartbeat",
+      "time": "发表于7 天前",
+      "content": "1.智慧成电（网上服务大厅）搜邮箱，就可以使用，初次使用需要注册，就能登录了。2.功能和普通邮箱一样，后缀可以看出学校，据说发论文或者审稿时比较讲究",
+      "floor": ""
+    },
+    {
+      "post_id": "42029073",
+      "author": "Jamais",
+      "time": "发表于6 天前",
+      "content": "有些正版软件申请学生免费需要用到edu.cn后缀的邮箱",
+      "floor": ""
+    }
+  ],
+  "total_posts": 4,
+  "complete": true,
+  "pages_fetched": 1,
+  "crawled_at": "2026-12-10T15:46:14"
+}

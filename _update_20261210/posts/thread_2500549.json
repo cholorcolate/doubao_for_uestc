@@ -1,0 +1,24 @@
+{
+  "tid": "2500549",
+  "title": "1",
+  "posts": [
+    {
+      "post_id": "41992687",
+      "author": "李147359",
+      "time": "发表于 2026-10-31 12:35:41",
+      "content": "Codex 额度快用完，任务还没做完？试试开源的 Codex Agent Relay：自动提醒、保存进度，获批后交给 DeepSeek Harness 接着干。触发阈值和接收模型自由设置，进度与结果在侧边查看。支持 Windows，现已开放预览版。完整插件安装即可体验：https://github.com/chengweiziji/codex-agent-relay",
+      "floor": ""
+    },
+    {
+      "post_id": "41992824",
+      "author": "yyy罹",
+      "time": "发表于 2026-10-31 15:18:23",
+      "content": "为什么不直接用ccswitch切换一个api啊",
+      "floor": ""
+    }
+  ],
+  "total_posts": 2,
+  "complete": true,
+  "pages_fetched": 1,
+  "crawled_at": "2026-12-10T15:52:57"
+}

@@ -22,3 +22,6 @@ _backup/
 feedback.png
 Thumbs.db
 .DS_Store
+
+# 抓取诊断页面（可能包含登录会话信息）
+_update_*/_diag/

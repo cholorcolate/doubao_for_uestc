@@ -1,0 +1,59 @@
+{
+  "tid": "2509049",
+  "title": "codex登录需要接码大家都是怎么解决的",
+  "posts": [
+    {
+      "post_id": "42034600",
+      "author": "可可爱爱",
+      "time": "发表于昨天 19:17",
+      "content": "用一次性的怕跳二验",
+      "floor": ""
+    },
+    {
+      "post_id": "42034604",
+      "author": "狗蛋儿TM",
+      "time": "发表于昨天 19:18",
+      "content": "先接码登录到WhatsApp，再用WhatsApp接codex的码",
+      "floor": ""
+    },
+    {
+      "post_id": "42034609",
+      "author": "lisms",
+      "time": "发表于昨天 19:23",
+      "content": "可以开多因素身份验证 (MFA)，用微软的Authenticator绑定，以后二次验证就不需要手机短信，直接用验证器的密码就能登陆",
+      "floor": ""
+    },
+    {
+      "post_id": "42034615",
+      "author": "widoo",
+      "time": "发表于昨天 19:24",
+      "content": "手机上开plus就不用解码直接登录了",
+      "floor": ""
+    },
+    {
+      "post_id": "42034616",
+      "author": "沈安欢",
+      "time": "发表于昨天 19:24",
+      "content": "当然是自己办一张海外手机卡了",
+      "floor": ""
+    },
+    {
+      "post_id": "42034687",
+      "author": "pumpkin_king",
+      "time": "发表于昨天 20:34",
+      "content": "别怕，风浪越大鱼越贵",
+      "floor": ""
+    },
+    {
+      "post_id": "42034703",
+      "author": "飞＼(`Δ’)／",
+      "time": "发表于昨天 20:46",
+      "content": "我也在纠结这个怎么办，哎",
+      "floor": ""
+    }
+  ],
+  "total_posts": 7,
+  "complete": true,
+  "pages_fetched": 1,
+  "crawled_at": "2026-12-10T15:35:54"
+}

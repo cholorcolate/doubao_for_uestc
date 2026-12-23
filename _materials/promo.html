@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  body { font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; background: #eaf2ff; }
+  .promo { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #eaf2ff; }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .wash { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.62) 34%, rgba(255,255,255,.15) 62%, rgba(234,242,255,.92) 100%); }
+
+  .head { position: absolute; top: 56px; left: 68px; right: 68px; display: flex; justify-content: space-between; align-items: baseline; }
+  .brand { font-size: 34px; font-weight: 900; color: #083b90; letter-spacing: 3px; }
+  .group { font-size: 18px; color: #4e6386; letter-spacing: 2px; }
+
+  .no { position: absolute; top: 168px; left: 64px; font-family: "Times New Roman", serif; font-size: 168px; line-height: 1; font-weight: 700; color: rgba(6,70,196,.14); }
+  .kicker { position: absolute; top: 300px; left: 72px; font-size: 20px; letter-spacing: 6px; color: #0646c4; border-left: 8px solid #ce950f; padding-left: 16px; }
+  h1 { position: absolute; top: 360px; left: 72px; right: 72px; font-family: "Noto Serif SC", "SimHei", sans-serif; font-size: 96px; line-height: 1.18; font-weight: 900; color: #083b90; letter-spacing: 2px; }
+  h1 em { font-style: normal; color: #ce950f; }
+  .desc { position: absolute; top: 660px; left: 72px; right: 110px; padding: 22px 26px; font-size: 28px; line-height: 1.8; color: #2b3f5c; background: rgba(255,255,255,.86); border-left: 8px solid #0646c4; }
+  .desc b { color: #0646c4; }
+
+  .tags { position: absolute; left: 72px; right: 72px; bottom: 230px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .tag { font-size: 22px; color: #083b90; background: rgba(255,255,255,.9); border: 1px solid #8ba9df; padding: 10px 18px; letter-spacing: 1px; }
+
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 132px; background: #083b90; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 68px; }
+  .foot .name { font-family: "Times New Roman", serif; font-size: 26px; letter-spacing: 2px; }
+  .foot .meta { font-size: 17px; color: #cfe0ff; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+
+<div class="promo" id="p1">
+  <img class="bg" src="A_clean_vertical_poster_backgr_2026-12-10T06-56-55.png" alt="">
+  <div class="wash"></div>
+  <div class="head"><div class="brand">成电智答</div><div class="group">第五组 · 成电问答局</div></div>
+  <div class="no">01</div>
+  <div class="kicker">智能问答</div>
+  <h1>问一句<br><em>就有答案</em></h1>
+  <div class="desc">保研、选课、考试、办事流程，直接用自然语言问。不用翻十几个帖子，也不用猜哪个入口。</div>
+  <div class="tags"><span class="tag">自然语言提问</span><span class="tag">板块筛选</span><span class="tag">时间筛选</span></div>
+  <div class="foot"><div class="name">doubao for UESTC</div><div class="meta">懂成电的智能体</div></div>
+</div>
+
+<div class="promo" id="p2" style="display:none">
+  <img class="bg" src="A_clean_vertical_poster_backgr_2026-12-10T06-56-55.png" alt="">
+  <div class="wash"></div>
+  <div class="head"><div class="brand">成电智答</div><div class="group">第五组 · 成电问答局</div></div>
+  <div class="no">02</div>
+  <div class="kicker">信息聚合</div>
+  <h1>一个入口<br><em>看完通知</em></h1>
+  <div class="desc">通知、讲座、竞赛、招聘，按板块归好类。支持分页浏览，标题、时间、摘要一眼看清。</div>
+  <div class="tags"><span class="tag">通知公告</span><span class="tag">讲座竞赛</span><span class="tag">招聘信息</span></div>
+  <div class="foot"><div class="name">doubao for UESTC</div><div class="meta">懂成电的智能体</div></div>
+</div>
+
+<div class="promo" id="p3" style="display:none">
+  <img class="bg" src="A_clean_vertical_poster_backgr_2026-12-10T06-56-55.png" alt="">
+  <div class="wash"></div>
+  <div class="head"><div class="brand">成电智答</div><div class="group">第五组 · 成电问答局</div></div>
+  <div class="no">03</div>
+  <div class="kicker">来源可查</div>
+  <h1>每句话<br><em>都能核对</em></h1>
+  <div class="desc">回答下方列出来源，标题、板块、时间齐全。点开就是论坛原文，信不信由你判断。</div>
+  <div class="tags"><span class="tag">原文链接</span><span class="tag">来源标注</span><span class="tag">可追溯</span></div>
+  <div class="foot"><div class="name">doubao for UESTC</div><div class="meta">懂成电的智能体</div></div>
+</div>
+
+<script>
+  var id = location.hash.slice(1) || "p1";
+  document.querySelectorAll(".promo").forEach(function(el){
+    el.style.display = (el.id === id) ? "block" : "none";
+  });
+</script>
+</body>
+</html>

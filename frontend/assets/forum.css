@@ -68,11 +68,11 @@ body:not([data-view="chat"]) .site-hero{display:none}
 .feed-tabs,.mine-tabs{justify-content:flex-start}
 .ftab,.mtab,.quick,.pager button,.conn-actions button{border-radius:3px}
 .ftab.active,.mtab.active{background:#0646ae}
-.feed-item,.tool-card,.conn-box{border-radius:3px;background:#fff;box-shadow:none}
+.feed-item,.conn-box{border-radius:3px;background:#fff;box-shadow:none}
 .fi-title,.src-item a{color:var(--forum-link);text-decoration:underline}
-.fi-meta,.fi-snippet,.empty,.pager span,.tool-card .t-desc,.conn-tip{color:#53627a}
-.tool-card,.feed-item{border-color:#b6c9e8}
-.tool-card:hover,.feed-item:hover{border-color:#4177c9}
+.fi-meta,.fi-snippet,.empty,.pager span,.conn-tip{color:#53627a}
+.feed-item{border-color:#b6c9e8}
+.feed-item:hover{border-color:#4177c9}
 @media(max-width:760px){
  .bar{min-height:64px;padding:10px 16px}
  .brand{font-size:25px}

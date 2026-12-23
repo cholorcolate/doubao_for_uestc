@@ -256,57 +256,6 @@ GET /api/feed?category=notice&page=1&size=15
 
 ---
 
-### 6. 校园工具
-
-```
-GET /api/tools
-```
-
-```json
-{
-  "tools": [
-    { "id": "calendar", "name": "校历",      "desc": "教学周、考试周与假期安排" },
-    { "id": "shuttle",  "name": "班车时刻",   "desc": "清水河 ↔ 沙河校区通勤班车" },
-    { "id": "courses",  "name": "课表考试",   "desc": "选课、课表查询与考试安排" },
-    { "id": "venues",   "name": "场馆预约",   "desc": "体育馆、游泳馆等场馆预约" },
-    { "id": "library",  "name": "图书馆教室", "desc": "开放时间、自习与教室信息" }
-  ]
-}
-```
-
-```
-GET /api/tools/{toolId}?topK=8
-```
-
-| 参数 | 说明 |
-|---|---|
-| `toolId` | 工具 id |
-| `q` | 可选，覆盖该工具预置的检索词 |
-| `topK` | 返回条数，默认 8 |
-
-```json
-{
-  "tool": "shuttle",
-  "name": "班车时刻",
-  "query": "清水河 沙河 班车 时刻表 发车",
-  "ask": "清水河到沙河班车时刻",
-  "items": [
-    {
-      "title": "班车时刻表（2026年秋季）",
-      "board": "部门直通车",
-      "url": "https://bbs.uestc.edu.cn/forum.php?mod=viewthread&tid=2499880",
-      "time": "2026-09-01",
-      "snippet": "工作日 7:00-21:00 每小时一班……"
-    }
-  ]
-}
-```
-
-`ask` 是为「去问答深挖」按钮准备的推荐问句，点击后直接带进问答区。
-未知工具返回 `{"error": "未知工具: xxx", "items": []}`，前端会把 `error` 原样显示。
-
----
-
 ## 页面与接口的对应关系
 
 | 页面 | 调用的接口 | 触发时机 |
@@ -314,7 +263,6 @@ GET /api/tools/{toolId}?topK=8
 | 智能问答 | `GET /api/boards` | 页面加载一次，填板块下拉 |
 | | `POST /api/chat` | 点击发送 / 回车 |
 | 信息聚合 | `GET /api/feed/categories` → `GET /api/feed` | 首次切到该页 |
-| 校园工具 | `GET /api/tools` → `GET /api/tools/{id}` | 首次切到该页 / 点击工具卡片 |
 | 我的 | `GET /api/health` | 页面加载 + 点「保存并重连」 |
 | | `GET /api/boards`、`GET /api/feed?board=` | 切到「订阅」页签 |
 

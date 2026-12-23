@@ -1,0 +1,24 @@
+{
+  "tid": "2496004",
+  "title": "删帖",
+  "posts": [
+    {
+      "post_id": "41967643",
+      "author": "魔鬼鱼",
+      "time": "发表于 2026-10-12 14:56:03",
+      "content": "删帖",
+      "floor": ""
+    },
+    {
+      "post_id": "41967680",
+      "author": "魔鬼鱼",
+      "time": "发表于 2026-10-12 15:18:43",
+      "content": "无",
+      "floor": ""
+    }
+  ],
+  "total_posts": 2,
+  "complete": true,
+  "pages_fetched": 1,
+  "crawled_at": "2026-12-10T15:25:38"
+}

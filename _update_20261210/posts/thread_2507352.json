@@ -1,0 +1,38 @@
+{
+  "tid": "2507352",
+  "title": "分享一下自己做的AI技能：简历生成",
+  "posts": [
+    {
+      "post_id": "42026067",
+      "author": "Because66666",
+      "time": "发表于 2026-12-1 15:29:44",
+      "content": "![image.png](i:2778285)说明：根据个人的比赛、实习经历，并且比对投递的工作岗位需求，从中筛选最适合的几段经历，然后制作成一份个人简历。浅蓝色色调，一页纸。该skill经过多次打磨，优化排版和界面，并且提示AI如何更好的描述个人经历。（制作简历的过程，我曾找一个当HR的亲戚请教过，所有的细节注意点都写进去了）使用方法：给trae/workbuddy/kimi/deepseek harness/其他AI桌面版产品，告诉AI，我想要使用[resume-generator｜SkillPay](https://skillpay.alipay.com/shelf/product?productId=P0806000214899269&merchantCode=because)的技能，制作我的简历。我的个人经历如下:xxx，个人照片在路径下：xxx，岗位的说明如下：xxx补充说明：不喜欢勿喷，谢谢。",
+      "floor": ""
+    },
+    {
+      "post_id": "42026156",
+      "author": "John_Worrick",
+      "time": "发表于 2026-12-1 16:33:01",
+      "content": "感觉现在这个前沿模型迭代水平已经基本上没有skill什么事儿了",
+      "floor": ""
+    },
+    {
+      "post_id": "42026169",
+      "author": "茉莉奶绿五分糖",
+      "time": "发表于 2026-12-1 16:37:03",
+      "content": "感觉现在这个前沿模型迭代水平已经基本上没有skill什么事儿了",
+      "floor": ""
+    },
+    {
+      "post_id": "42027938",
+      "author": "Because66666",
+      "time": "发表于7 天前",
+      "content": "John_Worrick 发表于 2026-12-1 16:33感觉现在这个前沿模型迭代水平已经基本上没有skill什么事儿了个人感觉吧，有一些细节方面模型可能顾及的不是很好，skill可以更加规范一些。此外，claude也用不上，谈论它没有意义",
+      "floor": ""
+    }
+  ],
+  "total_posts": 4,
+  "complete": true,
+  "pages_fetched": 1,
+  "crawled_at": "2026-12-10T15:52:45"
+}

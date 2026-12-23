@@ -1,0 +1,38 @@
+{
+  "tid": "2506146",
+  "title": "充电桩查询",
+  "posts": [
+    {
+      "post_id": "42019911",
+      "author": "是芥末味",
+      "time": "发表于 2026-11-25 21:10:54",
+      "content": "基于大佬的[ganhaidong/UESTC\\_Charger\\_Monitor: 帮助电子科技大学在校生骑电动车快速找到充电桩](https://github.com/ganhaidong/UESTC_Charger_Monitor/tree/master)改了一下，做了一个充电桩查询，大家可以用着玩：[链接](http://47.108.51.213:8765/)，项目地址：[usingnamespce/UESTC\\_Charger\\_Help](https://github.com/usingnamespce/UESTC_Charger_Help)![image.png](i:2777220)",
+      "floor": ""
+    },
+    {
+      "post_id": "42019919",
+      "author": "莊士敦",
+      "time": "发表于 2026-11-25 21:30:46",
+      "content": "https://issks.sile.mom没有人记得这个了吗",
+      "floor": ""
+    },
+    {
+      "post_id": "42019924",
+      "author": "Joseph-RT",
+      "time": "发表于 2026-11-25 21:38:10",
+      "content": "莊士敦 发表于 2026-11-25 21:30https://issks.sile.mom没有人记得这个了吗记得，一直在用",
+      "floor": ""
+    },
+    {
+      "post_id": "42019932",
+      "author": "是芥末味",
+      "time": "发表于 2026-11-25 21:44:19",
+      "content": "> 莊士敦 发表于 [2026-11-25 21:30](/goto/42019919)> https://issks.sile.mom> 没有人记得这个了吗还真不知道这个，河畔逛少了 ![1144](s)",
+      "floor": ""
+    }
+  ],
+  "total_posts": 4,
+  "complete": true,
+  "pages_fetched": 1,
+  "crawled_at": "2026-12-10T15:45:16"
+}

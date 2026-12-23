@@ -1,0 +1,66 @@
+{
+  "tid": "2507733",
+  "title": "信通c语言机考",
+  "posts": [
+    {
+      "post_id": "42027966",
+      "author": "阴郁霸总狠狠爱",
+      "time": "发表于7 天前",
+      "content": "有无往年题题目啊，顺便想问问学长学姐难度咋样，分值分布以及有没有过程分啊我去，比如有很多个板块我写出其中一个，机考还有斩杀线我要吐了",
+      "floor": ""
+    },
+    {
+      "post_id": "42028012",
+      "author": "四季夏目",
+      "time": "发表于7 天前",
+      "content": "按通过用例数给分",
+      "floor": ""
+    },
+    {
+      "post_id": "42028047",
+      "author": "Rumunius",
+      "time": "发表于7 天前",
+      "content": "看我的帖子",
+      "floor": ""
+    },
+    {
+      "post_id": "42028050",
+      "author": "阴郁霸总狠狠爱",
+      "time": "发表于7 天前",
+      "content": "Rumunius 发表于 2026-12-3 11:11看我的帖子老大我点不开你的链接",
+      "floor": ""
+    },
+    {
+      "post_id": "42028133",
+      "author": "名字难取啊",
+      "time": "发表于7 天前",
+      "content": "c y",
+      "floor": ""
+    },
+    {
+      "post_id": "42028898",
+      "author": "Rumunius",
+      "time": "发表于6 天前",
+      "content": "阴郁霸总狠狠爱 发表于 2026-12-3 11:16老大我点不开你的链接https://rumunius.top/blog/sice2026cproblems_rem试试这个",
+      "floor": ""
+    },
+    {
+      "post_id": "42033943",
+      "author": "阴郁霸总狠狠爱",
+      "time": "发表于昨天 09:32",
+      "content": "Rumunius 发表于 2026-12-4 00:43https://rumunius.top/blog/sice2026cproblems_rem试试这个我知道为啥打不开了早说在github上",
+      "floor": ""
+    },
+    {
+      "post_id": "42033947",
+      "author": "可乐f",
+      "time": "发表于昨天 09:40",
+      "content": "23年出过一道斐波那契的编程还没给公式，其他题目都忘了。实在不会做可以printf error",
+      "floor": ""
+    }
+  ],
+  "total_posts": 8,
+  "complete": true,
+  "pages_fetched": 1,
+  "crawled_at": "2026-12-10T15:37:11"
+}

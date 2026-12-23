@@ -1,0 +1,17 @@
+{
+  "tid": "2503063",
+  "title": "有偿找载板PCB及原理图修改代画（Zynq-7020的载板小改动，已有原载板原理图和PCB源文件）（已找到）",
+  "posts": [
+    {
+      "post_id": "42004999",
+      "author": "lazyboy！！",
+      "time": "发表于 2026-11-11 16:26:24",
+      "content": "1.将现有USB Host接口改为USB 2.0 Type-C Device接口，完成相关供电、检测、保护及复位电路调整。2.新增一路PS以太网接口，包括PHY、RJ45及配套电路。3.引出一路PS UART0，采用TX、RX、GND三针排针。已找到",
+      "floor": ""
+    }
+  ],
+  "total_posts": 1,
+  "complete": true,
+  "pages_fetched": 1,
+  "crawled_at": "2026-12-10T15:53:56"
+}
