@@ -266,6 +266,12 @@ C:\soft\python\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000
 # 打开 http://127.0.0.1:8000
 ```
 
+> **关于数据文件**：`knowledge_base/chroma_db/`、`knowledge_base/processed/` 和
+> `knowledge_base/fts_index.db` 体积较大（合计约 9.5 GB），按 `.gitignore` 不入库。
+> 部署时请先从上文 Releases 下载全量数据，再结合 [`_update_20261210/`](_update_20261210/)
+> 的最新增量数据，按 [`knowledge_base/README.md`](knowledge_base/README.md) 的步骤重建
+> 向量库与 FTS 索引。
+
 ### 前端 GitHub Pages 部署
 
 前端是纯静态无构建的项目，全部代码在 [`frontend/`](frontend/README.md)：
