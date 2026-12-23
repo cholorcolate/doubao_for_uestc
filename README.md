@@ -64,13 +64,17 @@
 - 205,439 个主题，18个分卷压缩包（共 289.78 MB）
 - 需登录账号抓取
 
-**增量数据（最新）：**
+**增量数据（2026-10-08）：**
 - [论坛增量数据 2026-10-08](https://github.com/cholorcolate/doubao_for_uestc/releases/tag/uestc-bbs-incremental-20261008)
 - 1,528 个新主题（基准 tid 2490829）+ 教务处/研究生院官方源 51 篇，1.2 MB
 
 **本地最新增量（已随仓库提交）：**
 - [`_update_20261210/`](_update_20261210/) — 增量抓取与预处理结果，2,094 个主题索引、2,051 条知识单元，更新至 2026-12-10
 - 公开版本已对抓取内容中出现的疑似 API Key 做脱敏处理（`sk-***REDACTED***`）
+
+**知识库向量库快照（最新）：**
+- [知识库向量库快照 2026-12-10](https://github.com/cholorcolate/doubao_for_uestc/releases/tag/knowledge-base-20261210)
+- 包含 `knowledge_base/chroma_db/`、`knowledge_base/processed/` 与 `knowledge_base/fts_index.db`，约 9.3 GB；下载全部 7z 分卷后解压到项目根目录即可使用
 
 **早期数据（仅供参考）：**
 - [清水河畔论坛数据 2026-09-18](https://github.com/cholorcolate/doubao_for_uestc/releases/tag/uestc-bbs-data-20260918)
@@ -267,10 +271,11 @@ C:\soft\python\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
 > **关于数据文件**：`knowledge_base/chroma_db/`、`knowledge_base/processed/` 和
-> `knowledge_base/fts_index.db` 体积较大（合计约 9.5 GB），按 `.gitignore` 不入库。
-> 部署时请先从上文 Releases 下载全量数据，再结合 [`_update_20261210/`](_update_20261210/)
-> 的最新增量数据，按 [`knowledge_base/README.md`](knowledge_base/README.md) 的步骤重建
-> 向量库与 FTS 索引。
+> `knowledge_base/fts_index.db` 体积较大（合计约 9.3 GB），按 `.gitignore` 不入库。
+> 部署时可直接下载上文 [知识库向量库快照 2026-12-10](https://github.com/cholorcolate/doubao_for_uestc/releases/tag/knowledge-base-20261210)，
+> 解压到项目根目录即可恢复；也可以从上文 Releases 下载原始数据，再结合
+> [`_update_20261210/`](_update_20261210/) 按 [`knowledge_base/README.md`](knowledge_base/README.md)
+> 的步骤重建向量库与 FTS 索引。
 
 ### 前端 GitHub Pages 部署
 
